@@ -1,0 +1,40 @@
+.xls .widget.energy-pie {
+    font-size: var(--xls-text-s);
+    font-variant-numeric: tabular-nums;
+    .slice-0 { --xls-series: var(--xls-accent); }
+    .slice-1 { --xls-series: var(--xls-flow); }
+    .slice-2 { --xls-series: var(--xls-teal); }
+    .slice-3 { --xls-series: var(--xls-purple); }
+    .slice-4 { --xls-series: var(--xls-pie-gold); }
+    .slice-5 { --xls-series: var(--xls-muted); }
+    .slice-6 { --xls-series: var(--xls-pie-pink); }
+    .slice-7 { --xls-series: var(--xls-pie-sky); }
+    .slice-8 { --xls-series: var(--xls-ink); }
+    .pie-total { display: block; font-size: var(--xls-text-l); text-align: center; }
+    .pie-plot {
+        display: block;
+        width: min(var(--xls-pie-size), var(--xls-full));
+        margin: var(--xls-space) auto;
+        g { fill: var(--xls-series); }
+    }
+    dl { margin-bottom: 0; }
+    dl div {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: var(--xls-space-xs) var(--xls-space-s);
+        border-top: var(--xls-line);
+        padding-block: var(--xls-space-s);
+    }
+    dt::before {
+        content: '';
+        display: inline-block;
+        width: var(--xls-pie-key);
+        height: var(--xls-pie-key);
+        margin-right: var(--xls-space-s);
+        background: var(--xls-series);
+        border-radius: var(--xls-round);
+    }
+    dd { margin-left: auto; font-weight: var(--xls-medium); }
+    .pie-note { flex-basis: var(--xls-full); color: var(--xls-muted); font-size: var(--xls-text-xs); }
+}

@@ -1,0 +1,96 @@
+.xls .dashboard {
+    .view-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--xls-space-s);
+    }
+    .view-tabs a {
+        color: var(--xls-ink);
+        padding: var(--xls-space-s) var(--xls-space-m);
+        border-bottom: var(--xls-tab-line);
+        overflow-wrap: anywhere;
+        text-decoration: none;
+        &:hover, &[aria-current] { border-color: var(--xls-accent); color: var(--xls-accent); }
+    }
+    .metric-outdoor, .metric-buffer { --xls-series: var(--xls-teal); }
+    .metric-load, .metric-spread { --xls-series: var(--xls-purple); }
+    .metric-defrost { --xls-series: var(--xls-accent); }
+    .metric-heating, .metric-charge { --xls-series: var(--xls-flow); }
+    .metric-water { --xls-series: var(--xls-teal); }
+    --xls-content-width: var(--xls-workspace-width);
+    .dashboard-filter {
+        margin-block-start: var(--xls-space);
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--xls-space);
+        align-items: end;
+        font-size: var(--xls-text-s);
+        font-weight: var(--xls-medium);
+        fieldset {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 0;
+            margin: 0;
+            min-width: 0;
+            border: none;
+            gap: var(--xls-space-xs);
+        }
+        legend { position: absolute; clip-path: inset(var(--xls-round)); padding: 0; white-space: nowrap; overflow: hidden; width: var(--xls-sr-size); height: var(--xls-sr-size); }
+        fieldset label { position: relative; }
+        fieldset input { position: absolute; inset: 0; width: var(--xls-full); height: var(--xls-full); opacity: 0; margin: 0; cursor: pointer; }
+        input:focus-visible + span { outline: var(--xls-focus); outline-offset: var(--xls-focus-offset); }
+        span, select, button, input[type=date] {
+            display: block;
+            box-sizing: border-box;
+            min-height: var(--xls-filter-height);
+            padding: var(--xls-space-s) var(--xls-space-m);
+            background: var(--xls-surface);
+            border: var(--xls-control-line);
+            border-radius: var(--xls-radius-s);
+            color: var(--xls-ink);
+            cursor: pointer;
+            font: var(--xls-font-button);
+        }
+        input:checked + span, button {
+            color: var(--xls-surface);
+            background: var(--xls-accent);
+            border-color: var(--xls-accent);
+        }
+        label:hover span, button:hover { text-decoration: underline; }
+        > label { min-width: 0; max-width: var(--xls-filter-width); }
+        select, input[type=date] {
+            max-width: var(--xls-full);
+            margin-top: var(--xls-space-xs);
+            padding-inline: var(--xls-space-s);
+        }
+        .season-choice select { width: var(--xls-filter-width); }
+        input[type=date] { width: var(--xls-date-width); }
+        &:has(input[value=custom]:checked) fieldset { flex-basis: var(--xls-full); }
+        .custom-dates {
+            display: flex;
+            flex-wrap: wrap;
+            min-width: 0;
+            gap: var(--xls-space);
+            label { min-width: 0; }
+        }
+        &:has(input[value=custom]:not(:checked)) .custom-dates { display: none; }
+        &:has(input[value=year]:not(:checked)) .year-choice,
+        &:has(input[value=season]:not(:checked)) .season-choice { display: none; }
+    }
+    .period-label, .metric-note { font-size: var(--xls-text-s); margin-block: var(--xls-space); }
+    .interval-table {
+        align-self: start;
+        font-size: var(--xls-text-s);
+        [role=region] { overflow: auto; }
+        table { width: var(--xls-full); border-collapse: collapse; font-variant-numeric: tabular-nums; }
+        caption { text-align: left; color: var(--xls-muted); }
+        th, td { padding: var(--xls-space-s); border-bottom: var(--xls-line); text-align: right; white-space: nowrap; }
+        th:first-child { text-align: left; }
+    }
+    .widget-grid {
+        display: grid;
+        grid-template-columns: var(--xls-widget-columns);
+        gap: var(--xls-widget-gap);
+    }
+}

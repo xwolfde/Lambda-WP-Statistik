@@ -1,0 +1,36 @@
+.xls .accounts {
+    .view-options [data-widget] {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--xls-space-s);
+        border-bottom: var(--xls-line);
+        padding-block: var(--xls-space-s);
+        label { flex: 1 1 var(--xls-plant-cell); }
+        select { width: auto; margin: 0; }
+        button:disabled { opacity: var(--xls-disabled); cursor: default; }
+    }
+    canvas { max-width: var(--xls-full); }
+    summary { font-weight: var(--xls-bold); cursor: pointer; }
+    details, form, pre {
+        background: var(--xls-surface);
+        border: var(--xls-line);
+        padding: var(--xls-space);
+        border-radius: var(--xls-radius);
+        margin-block: var(--xls-space-m);
+    }
+    form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--xls-space); }
+    input:not([type=checkbox]), select, textarea {
+        display: block;
+        box-sizing: border-box;
+        width: var(--xls-full);
+        border: var(--xls-control-line);
+        border-radius: var(--xls-radius-s);
+        padding: var(--xls-space-s);
+        font: inherit;
+        margin-top: var(--xls-space-xs);
+    }
+    textarea { min-height: var(--xls-editor-height); resize: vertical; }
+    pre { overflow: auto; }
+    details:target { outline: var(--xls-focus); }
+}

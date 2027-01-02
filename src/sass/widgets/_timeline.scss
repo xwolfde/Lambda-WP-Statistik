@@ -1,0 +1,17 @@
+.xls .timeline {
+    .time-bars {
+        display: block;
+        width: var(--xls-full);
+        height: var(--xls-timeline-height);
+        fill: var(--xls-accent);
+        background: var(--xls-page);
+    }
+    .timeline-axis {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        color: var(--xls-muted);
+    }
+    h3 { margin-block: var(--xls-space) var(--xls-space-s); }
+    [role=region] { max-height: var(--xls-timeline-table); }
+}

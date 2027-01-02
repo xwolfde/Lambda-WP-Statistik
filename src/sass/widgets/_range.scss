@@ -1,0 +1,61 @@
+.xls .widget {
+    .widget-range {
+        position: relative;
+        width: fit-content;
+        max-width: var(--xls-full);
+        margin-block: var(--xls-space-m);
+        font-size: var(--xls-text-xs);
+        summary, a {
+            display: flex;
+            align-items: center;
+            gap: var(--xls-space-s);
+            padding: var(--xls-space-s);
+            color: var(--xls-ink);
+            cursor: pointer;
+            &:hover { background: var(--xls-page); }
+        }
+        summary {
+            list-style: none;
+            border: var(--xls-line);
+            border-radius: var(--xls-radius-s);
+            font-weight: var(--xls-medium);
+            &::-webkit-details-marker { display: none; }
+        }
+        svg, span { width: var(--xls-tool-icon); height: var(--xls-tool-icon); flex-shrink: 0; }
+        [role=menu] {
+            position: absolute;
+            z-index: var(--xls-range-layer);
+            top: calc(var(--xls-full) + var(--xls-space-xs));
+            width: min(var(--xls-range-width), calc(100vw - var(--xls-gutter) * 2 - var(--xls-widget-padding) * 2));
+            background: var(--xls-surface);
+            box-shadow: var(--xls-range-shadow);
+            border: var(--xls-line);
+            border-radius: var(--xls-radius);
+            padding: var(--xls-space-xs);
+        }
+        a {
+            text-decoration: none;
+            border-radius: var(--xls-radius-s);
+            &[aria-checked=true] { font-weight: var(--xls-bold); }
+            span { color: var(--xls-accent); font-size: var(--xls-text-m); }
+        }
+    }
+    .widget-period-choice {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--xls-space-s);
+        margin-bottom: var(--xls-space-s);
+        font-size: var(--xls-text-xs);
+        select, button { font: inherit; padding: var(--xls-space-s); }
+        select {
+            min-width: 0;
+            max-width: var(--xls-full);
+            background: var(--xls-surface);
+            color: var(--xls-ink);
+            border: var(--xls-control-line);
+            border-radius: var(--xls-radius-s);
+        }
+    }
+    .range-bounds { color: var(--xls-muted); font-size: var(--xls-text-xs); }
+}

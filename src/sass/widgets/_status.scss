@@ -1,0 +1,22 @@
+.xls .widget.status-card {
+    align-self: start;
+    font-size: var(--xls-text-s);
+    h2 { border: none; padding: 0; }
+    h3 { font-size: var(--xls-text-body); margin-block: var(--xls-space-s); }
+    .status-time { margin: var(--xls-space-xs) 0 var(--xls-space); font-size: var(--xls-text-xs); color: var(--xls-muted); }
+    dl { margin: 0; }
+    dl div, dt {
+        display: flex;
+        align-items: center;
+        gap: var(--xls-space-s);
+    }
+    dl div {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding-block: var(--xls-space-m);
+        border-top: var(--xls-line);
+    }
+    dt, dd { overflow-wrap: anywhere; min-width: 0; }
+    dd { margin: 0 0 0 auto; text-align: right; font-weight: var(--xls-medium); font-variant-numeric: tabular-nums; }
+    dt svg { width: var(--xls-tool-icon); height: var(--xls-tool-icon); flex-shrink: 0; color: var(--xls-accent); }
+}

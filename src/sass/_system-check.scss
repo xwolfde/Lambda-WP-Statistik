@@ -1,0 +1,16 @@
+.xls .checks {
+    padding: 0;
+    margin: var(--xls-space-xl) 0;
+    list-style: none;
+    background: var(--xls-surface);
+    border: var(--xls-line);
+    border-radius: var(--xls-radius);
+    li {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: var(--xls-space-s);
+        padding: var(--xls-space) var(--xls-space-lg);
+    }
+    li + li { border-top: var(--xls-line); }
+}

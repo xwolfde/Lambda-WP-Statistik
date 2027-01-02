@@ -1,0 +1,116 @@
+.xls .installations {
+    --xls-content-width: var(--xls-workspace-width);
+    article {
+        background: var(--xls-surface);
+        border: var(--xls-line);
+        border-radius: var(--xls-radius);
+        padding: var(--xls-space-lg);
+        margin-block: var(--xls-space);
+        scroll-margin-top: var(--xls-space);
+    }
+    h2, h3 { font-size: var(--xls-text-l); margin-bottom: var(--xls-space-s); }
+    h3, p { margin-top: 0; }
+    h4 { border-top: var(--xls-line); padding-top: var(--xls-space); }
+    dl, .plant-fields {
+        display: grid;
+        gap: var(--xls-space);
+        grid-template-columns: repeat(auto-fit, minmax(min(var(--xls-full), var(--xls-plant-cell)), 1fr));
+    }
+    .plant-fields { grid-template-columns: repeat(auto-fit, minmax(min(var(--xls-full), var(--xls-plant-field)), 1fr)); }
+    dt, small { color: var(--xls-muted); font-size: var(--xls-text-s); }
+    dd { margin: 0; font-weight: var(--xls-medium); }
+    details[open] > summary, [role=status] { color: var(--xls-accent); }
+    form { border: none; margin: 0; padding: var(--xls-space) 0 0; }
+    button { justify-self: start; }
+    .plant-export, .plant-export label {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--xls-space-s);
+    }
+    .plant-export select { width: auto; margin: 0; }
+    .plant-field { min-width: 0; }
+    .field-help {
+        width: var(--xls-info-icon);
+        height: var(--xls-info-icon);
+        border-radius: var(--xls-round);
+        color: var(--xls-accent);
+        padding: 0;
+        line-height: 1;
+    }
+    .help-panel {
+        color: var(--xls-ink);
+        background: var(--xls-surface);
+        border: var(--xls-line);
+        border-radius: var(--xls-radius);
+        padding: var(--xls-space-xl);
+        width: min(var(--xls-help-width), var(--xls-full) - var(--xls-space-xxl));
+        box-sizing: border-box;
+        p { margin-block: var(--xls-space); }
+    }
+    .tariffs fieldset {
+        min-width: 0;
+        margin: var(--xls-space) 0;
+        padding: var(--xls-space);
+        border: var(--xls-line);
+        border-radius: var(--xls-radius);
+        display: grid;
+        gap: var(--xls-space);
+    }
+}
+
+.xls .installations .plant-diagram,
+.xls .installation-card .plant-diagram {
+    figure {
+        margin: var(--xls-space) 0;
+        overflow-wrap: anywhere;
+    }
+    img { display: block; max-width: var(--xls-full); height: auto; }
+    figcaption { margin-bottom: var(--xls-space-s); }
+    .plant-node {
+        display: flex;
+        align-items: center;
+        gap: var(--xls-space);
+        border: var(--xls-line);
+        border-radius: var(--xls-radius);
+        padding: var(--xls-space-s);
+        strong { display: block; }
+    }
+    figure > .plant-node { border-color: var(--xls-accent); }
+    svg {
+        flex: none;
+        width: var(--xls-diagram-icon);
+        height: var(--xls-diagram-icon);
+        fill: var(--xls-surface);
+        stroke: var(--xls-accent);
+        stroke-width: var(--xls-diagram-stroke);
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+    ul {
+        list-style: none;
+        margin: 0 0 0 var(--xls-space-xl);
+        padding: 0;
+    }
+    li {
+        position: relative;
+        padding: var(--xls-space-s) 0 0 var(--xls-space-xl);
+        margin: 0;
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0 auto 0 0;
+            border-left: var(--xls-diagram-line);
+        }
+        &::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: var(--xls-diagram-junction);
+            width: var(--xls-space-xl);
+            border-top: var(--xls-diagram-line);
+        }
+        &:last-child::before { height: var(--xls-diagram-junction); }
+    }
+    p, small { display: block; margin: var(--xls-space-s) 0 0; }
+}

@@ -1,0 +1,40 @@
+.xls .alert-list {
+    .severity-0 { --xls-severity: var(--xls-critical); }
+    .severity-1 { --xls-severity: var(--xls-alert-warning); }
+    .severity-2 { --xls-severity: var(--xls-accent); }
+    .alert-head, .alert-head span, li {
+        display: flex;
+        align-items: center;
+        gap: var(--xls-space-s);
+    }
+    .alert-head {
+        clear: both;
+        flex-wrap: wrap;
+        padding-block: var(--xls-space-s);
+        small { margin-right: auto; }
+        span {
+            font-size: var(--xls-text-xs);
+            padding: var(--xls-space-xs) var(--xls-space-s);
+            border-radius: var(--xls-radius);
+            background: color-mix(in srgb, var(--xls-severity) 14%, var(--xls-surface));
+        }
+    }
+    .alert-head svg, li > svg {
+        width: var(--xls-space);
+        height: var(--xls-space);
+        flex-shrink: 0;
+        color: var(--xls-severity);
+    }
+    ol { margin: 0; padding: 0; overflow: auto; max-height: var(--xls-chart-table); }
+    li {
+        align-items: flex-start;
+        gap: var(--xls-space-m);
+        border-top: var(--xls-line);
+        padding-block: var(--xls-space-m);
+        font-size: var(--xls-text-s);
+        small { text-transform: uppercase; letter-spacing: var(--xls-stat-tracking); }
+        strong { display: block; }
+        span, small { color: var(--xls-muted); }
+        summary { color: var(--xls-accent); cursor: pointer; }
+    }
+}

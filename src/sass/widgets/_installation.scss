@@ -1,0 +1,34 @@
+@use '../settings';
+
+.xls .installation-card {
+    container-type: inline-size;
+
+    .description-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: var(--xls-space-xxl);
+        margin: 0;
+        border-inline-start: var(--xls-gauge-edge);
+        padding-inline-start: var(--xls-space);
+        overflow-wrap: anywhere;
+
+        > div {
+            display: grid;
+            grid-template-columns: var(--xls-description-label) minmax(0, 1fr);
+            column-gap: var(--xls-space);
+            padding-block: var(--xls-space-s);
+            border-bottom: var(--xls-line);
+        }
+
+        dt { color: var(--xls-muted); }
+        dd { margin: 0; font-weight: var(--xls-bold); }
+    }
+
+    @container (max-width: #{settings.$stat-pair}) {
+        .description-list { grid-template-columns: 1fr; }
+    }
+
+    @container (max-width: #{settings.$stat-single}) {
+        .description-list > div { grid-template-columns: 1fr; }
+    }
+}

@@ -1,0 +1,60 @@
+{
+  "name": "lambda-wp-statistik",
+  "title": "xwolf Lambda Statistik",
+  "version": "1.0.1",
+  "description": "Eigenständige serverbasierte Analyse- und Visualisierungsanwendung für Lambda-Wärmepumpen, später ergänzt um FoxESS-Energiedaten. Historische Trendlogs sind die erste Datenquelle; Modbus folgt im Heimnetz. Keine Anlagensteuerung.",
+  "private": true,
+  "required": {
+    "php": ">=8.5.0",
+    "mysql": ">=8.4.0"
+  },
+  "scripts": {
+    "assets:dev": "node scripts/build-assets.js dev",
+    "check:delivery": "node tests/delivery.js",
+    "readme": "node scripts/build-readme.js",
+    "version:sync": "node scripts/build-version.js sync",
+    "version:dev": "node scripts/build-version.js dev",
+    "version:prod": "node scripts/build-version.js prod",
+    "version:release": "node scripts/build-version.js release",
+    "dev": "node scripts/build-assets.js dev && npm run version:dev",
+    "build": "node scripts/build-assets.js prod",
+    "prod": "node scripts/build-assets.js prod && npm run version:prod",
+    "release": "node scripts/build-assets.js prod && npm run version:release",
+    "watch": "node scripts/build-assets.js dev --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xwolfde/Lambda-WP-Statistik"
+  },
+  "bugs": {
+    "url": "https://github.com/xwolfde/Lambda-WP-Statistik/issues"
+  },
+  "author": {
+    "name": "xwolf",
+    "email": "xwolf@xwolf.de",
+    "url": "https://github.com/xwolfde"
+  },
+  "contributors": [
+    {
+      "name": "Wolfgang Wiese",
+      "url": "https://github.com/xwolfde"
+    }
+  ],
+  "source": {
+    "js": "./src/js/",
+    "css": "./src/sass/"
+  },
+  "target": {
+    "js": "./build/js/",
+    "css": "./build/css/"
+  },
+  "license": "GPL-3.0-only",
+  "devDependencies": {
+    "enhanced-resolve": "^5.27.3",
+    "esbuild": "^0.28.2",
+    "sass": "^1.94.2"
+  },
+  "dependencies": {
+    "qrcode-generator": "2.0.4"
+  }
+}

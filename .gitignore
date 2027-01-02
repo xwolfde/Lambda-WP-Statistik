@@ -1,48 +1,35 @@
-# WordPress - ignore core, configuration, examples, uploads and logs.
-# https://github.com/github/gitignore/blob/main/WordPress.gitignore
+/vendor/
+/node_modules/
+/build/**/*.map
+# Lokale Konfiguration und temporäre Testdateien
+.env
+.env.*
+!.env.example
+/tests/.env-test-*
+.user.ini
 
-# Core
-#
-# Note: if you want to stage/commit WP core files
-# you can delete this whole section/until Configuration.
-/wp-admin/
-/wp-content/index.php
-/wp-content/languages
-/wp-content/plugins/index.php
-/wp-content/themes/index.php
-/wp-includes/
-/index.php
-/license.txt
-/readme.html
-/wp-*.php
-/xmlrpc.php
-
-# Configuration
-wp-config.php
-
-# Example themes
-/wp-content/themes/twenty*/
-
-# Example plugin
-/wp-content/plugins/hello.php
-
-# Uploads
-/wp-content/uploads/
-
-# Log files
+# Messdaten, Reglerexporte und Datenbanksicherungen
+/storage/
+/data/
+.xls-archive-*/
+/.trendlogs/
+oszisettings.csv
 *.log
+!/tests/lambda-trendlog-synthetic.log
+*.gz
+*.zip
 
-# htaccess
-/.htaccess
+# Lokales Arbeitsbuch, Herstellerunterlagen und Anlagenexporte
+/LLM-WORKBOOK.md
+/private/
 
-# All plugins
-#
-# Note: If you wish to whitelist plugins,
-# uncomment the next line
-#/wp-content/plugins
-
-# All themes
-#
-# Note: If you wish to whitelist themes,
-# uncomment the next line
-#/wp-content/themes
+# Lokale IDE- und Betriebssystemdateien
+/.idea/
+/.vscode/settings.json
+/.vscode/sftp.json
+*.iml
+.DS_Store
+Thumbs.db
+/nbproject/private/
+/package-lock.json
+/composer.json

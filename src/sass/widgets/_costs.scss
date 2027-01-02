@@ -1,0 +1,16 @@
+.xls .widget.costs {
+    font-size: var(--xls-text-s);
+    font-variant-numeric: tabular-nums;
+    strong { font-size: var(--xls-text-l); }
+    h3 { font-size: var(--xls-text-m); }
+    dl div {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: var(--xls-space-xs) var(--xls-space-s);
+        border-top: var(--xls-line);
+        padding-block: var(--xls-space-s);
+    }
+    small { display: block; color: var(--xls-muted); }
+    dd { margin-left: auto; font-weight: var(--xls-medium); }
+}

@@ -1,0 +1,214 @@
+@use 'sass:color';
+@use 'sass:list';
+@use 'sass:math';
+
+// Fixed stops at −20, −10, 0, 10, 20, 30 and 40 degrees Celsius.
+$thermal: #103c90, #186aca, #67b5f0, #daeff2, #ffc578, #ec653d, #aa1323;
+
+// Media queries require compile-time values.
+$stat-pair: 52rem;
+$stat-single: 26rem;
+$compact: 48rem;
+$narrow: 30rem;
+$two-tiles: 72rem;
+$one-tile: 41.25rem;
+
+.xls {
+    --xls-page: #f4f4f4;
+    --xls-surface: #fff;
+    --xls-ink: #1e1e1e;
+    --xls-muted: #646970;
+    --xls-border: #ddd;
+    --xls-timeline-height: 3rem;
+    --xls-timeline-table: 20rem;
+    --xls-report-width: 32rem;
+    --xls-report-weight: 700;
+    --xls-report-bar: 6rem;
+    --xls-accent: #3858e9;
+    --xls-teal: #007c70;
+    --xls-purple: #7944b5;
+    --xls-flow: #bc412f;
+    --xls-chart-height: clamp(16rem, 28vw, 22rem);
+    --xls-chart-table: 24rem;
+    --xls-chart-line: 2px;
+    --xls-sr-size: 1px;
+    --xls-chart-grid: 1px;
+    --xls-chart-key: 1.6rem;
+    --xls-help-width: 28rem;
+    --xls-dialog-backdrop: rgb(0 0 0 / 45%);
+    --xls-round: 50%;
+    --xls-tile-span: span 3;
+    --xls-third-span: span 4;
+    --xls-half-span: span 6;
+    --xls-tool-size: 1.75rem;
+    --xls-tool-icon: 1rem;
+    --xls-disabled: .4;
+    --xls-trend-height: 2.75rem;
+    --xls-critical: #c62828;
+    --xls-alert-warning: #916000;
+    --xls-day-blue: #3775be;
+    --xls-day-orange: #ef731c;
+    --xls-day-partial: .4;
+    --xls-gauge-low: #ff1300;
+    --xls-gauge-gray-start: #a7adb3;
+    --xls-gauge-gray-mid: #90979e;
+    --xls-gauge-gray-end: #687079;
+    --xls-gauge-needle: #ff1010;
+    --xls-gauge-label: #04132b;
+    --xls-gauge-reading: var(--xls-gauge-label);
+    --xls-gauge-tick: 2.4;
+    --xls-gauge-scale: 700 19px/1 var(--xls-font);
+    --xls-gauge-lime: #a6fa00;
+    --xls-gauge-shadow: drop-shadow(1px 1px 1px #0003);
+    --xls-gauge-fair: #f48a0a;
+    --xls-gauge-good: #fff000;
+    --xls-gauge-high: #00df04;
+    --xls-gauge-edge: .25rem solid var(--xls-gauge-fair);
+    --xls-gauge-size: 20rem;
+    --xls-gauge-min: 14rem;
+    --xls-gauge-font: 700 13cqi/1 var(--xls-font);
+    --xls-gauge-offset: 66%;
+    --xls-stat-font: 600 2rem/2.5rem var(--xls-font);
+    --xls-stat-unit: 400 var(--xls-text-body)/1.5 var(--xls-font);
+    --xls-stat-tracking: .05em;
+    --xls-filter-height: 2.5rem;
+    --xls-filter-width: 12rem;
+    --xls-date-width: 10rem;
+    --xls-warning: #994106;
+    --xls-space-xs: .25rem;
+    --xls-space-s: .5rem;
+    --xls-space-m: .75rem;
+    --xls-space: 1rem;
+    --xls-space-lg: 1.25rem;
+    --xls-space-xl: 1.5rem;
+    --xls-space-xxl: 2rem;
+    --xls-gutter: clamp(1rem, 4vw, 3rem);
+    --xls-content-width: 42rem;
+    --xls-plant-field: 17rem;
+    --xls-diagram-icon: 2.5rem;
+    --xls-diagram-stroke: 2;
+    --xls-diagram-line: 2px solid var(--xls-accent);
+    --xls-diagram-junction: calc(50% + var(--xls-space-xs));
+    --xls-description-label: 10rem;
+    --xls-plant-cell: 12rem;
+    --xls-workspace-width: 76rem;
+    --xls-public-width: 62rem;
+    --xls-shell-width: var(--xls-public-width);
+    --xls-shell-inset: max(var(--xls-gutter), (100% - var(--xls-shell-width)) / 2);
+    --xls-full: 100%;
+    --xls-minimum-height: 100vh;
+    --xls-radius-s: .25rem;
+    --xls-radius: .5rem;
+    --xls-line: 1px solid var(--xls-border);
+    --xls-control-line: 1px solid var(--xls-muted);
+    --xls-focus: 2px solid var(--xls-accent);
+    --xls-focus-offset: 2px;
+    --xls-subtab-overlap: -1px;
+    --xls-subtab-top: .625rem;
+    --xls-subtab-bottom: .4375rem;
+    --xls-subtab-line-height: 1.4;
+    --xls-tab-line: 3px solid transparent;
+    --xls-tab-padding: 1.25rem;
+    --xls-font: system-ui, sans-serif;
+    --xls-font-body: 100%/1.5 var(--xls-font);
+    --xls-font-button: 600 .875rem/1.5 var(--xls-font);
+    --xls-logo-height: 2.75rem;
+    --xls-logo-width: 7rem;
+    --xls-logo-preview: 5rem;
+    --xls-logo-background: transparent;
+    --xls-font-title: 600 1.25rem/2rem var(--xls-font);
+    --xls-font-public-title: 600 clamp(2rem, 5vw, 3rem)/1.15 var(--xls-font);
+    --xls-text-xs: .8125rem;
+    --xls-text-s: .875rem;
+    --xls-text-body: .9375rem;
+    --xls-text-m: 1rem;
+    --xls-text-l: 1.125rem;
+    --xls-medium: 500;
+    --xls-bold: 600;
+    --xls-tracking: .14em;
+    --xls-widget-columns: repeat(12, minmax(0, 1fr));
+    --xls-widget-full: 1 / -1;
+    --xls-widget-gap: var(--xls-space);
+    --xls-widget-radius: var(--xls-radius);
+    --xls-widget-padding: var(--xls-space);
+    --xls-widget-title-weight: 700;
+    --xls-uptime-normal: #92d39d;
+    --xls-uptime-heating: #cf3030;
+    --xls-uptime-missing: #e0e0e0;
+    --xls-uptime-blocked: #000;
+    --xls-uptime-height: 1.5rem;
+    --xls-uptime-gap: 2px;
+    --xls-uptime-radius: 2px;
+    --xls-uptime-grid: 2.25rem repeat(31, minmax(4px, 1fr));
+    --xls-range-width: 16rem;
+    --xls-range-shadow: 0 .25rem 1rem rgb(0 0 0 / 16%);
+    --xls-range-layer: 5;
+    --xls-pie-size: 15rem;
+    --xls-heat-0: #092763;
+    @for $i from 0 through 60 {
+        $stop: min(5, math.floor(math.div($i, 10)));
+        $weight: ($i - $stop * 10) * 10%;
+        --xls-heat-#{$i + 1}: #{color.mix(list.nth($thermal, $stop + 2), list.nth($thermal, $stop + 1), $weight)};
+    }
+    --xls-heat-62: #79051b;
+    --xls-heat-scale: 17rem;
+    --xls-sensor-control: 1rem;
+    --xls-sensor-mark: 1.25rem;
+    --xls-sensor-layer: 4;
+    --xls-heat-gap: 2px;
+    --xls-heat-radius: 2px;
+    --xls-heat-cell: 1.375rem;
+    --xls-heat-depth: 32rem;
+    --xls-heat-sticky: 1;
+    --xls-heat-corner: 2;
+    --xls-heat-outline: 2px solid var(--xls-ink);
+    --xls-pie-key: .75rem;
+    --xls-pie-gold: #d29a1b;
+    --xls-pie-pink: #cf5189;
+    --xls-pie-sky: #439acc;
+    --xls-empty-width: 30rem;
+    --xls-empty-padding: clamp(1.5rem, 5vw, 4rem);
+    --xls-empty-icon: 2.5rem;
+    --xls-info-icon: 1.375rem;
+    --xls-editor-height: 20rem;
+
+    @supports (height: 100dvh) {
+        --xls-minimum-height: 100dvh;
+    }
+    &.dark {
+        color-scheme: dark;
+        --xls-gauge-gray-start: #586168;
+        --xls-gauge-gray-mid: #979da0;
+        --xls-gauge-gray-end: #e4e6e8;
+        --xls-gauge-label: #fff;
+        --xls-gauge-reading: #afff00;
+        --xls-critical: #ff9087;
+        --xls-alert-warning: #ffca64;
+        --xls-page: #0e2029;
+        --xls-surface: #162f3a;
+        --xls-ink: #f0f7fa;
+        --xls-muted: #b6cbd3;
+        --xls-border: #355361;
+        --xls-accent: #a6bcff;
+        --xls-teal: #62ddc8;
+        --xls-purple: #cfadff;
+        --xls-flow: #ff9986;
+        --xls-warning: #ffba82;
+    }
+    .workspace {
+        --xls-shell-width: var(--xls-workspace-width);
+        --xls-shell-inset: max(var(--xls-gutter), (100% - var(--xls-shell-width)) / 2);
+    }
+    @media (max-width: $compact) {
+        --xls-tab-padding: var(--xls-space-m);
+    }
+    @media (max-width: $two-tiles) {
+        --xls-tile-span: span 6;
+        --xls-third-span: span 6;
+    }
+    @media (max-width: $one-tile) {
+        --xls-tile-span: var(--xls-widget-full);
+        --xls-third-span: var(--xls-widget-full);
+        --xls-half-span: var(--xls-widget-full);
+    }
+}

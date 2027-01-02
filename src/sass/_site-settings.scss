@@ -1,0 +1,54 @@
+.xls :is(.site-settings, .my-account) {
+    --xls-content-width: var(--xls-workspace-width);
+    > :is(form, details, p) { max-width: var(--xls-public-width); box-sizing: border-box; }
+}
+
+.xls :is(.site-settings, .my-account, .installations) {
+    .subtabs {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 0 var(--xls-space-xl);
+        margin: var(--xls-space-m) 0 var(--xls-space-lg);
+        padding-inline: var(--xls-space-xs);
+        border-bottom: var(--xls-line);
+        a {
+            margin-bottom: var(--xls-subtab-overlap);
+            padding: var(--xls-subtab-top) 0 var(--xls-subtab-bottom);
+            border-bottom: var(--xls-tab-line);
+            line-height: var(--xls-subtab-line-height);
+            color: var(--xls-muted);
+            text-decoration: none;
+            &:hover, &:focus {
+                border-color: var(--xls-border);
+                color: var(--xls-ink);
+            }
+            &[aria-current] {
+                border-color: currentColor;
+                color: var(--xls-accent);
+                font-weight: var(--xls-bold);
+            }
+        }
+    }
+}
+
+.xls .site-settings {
+    h2, p { margin: 0; }
+    h2 { font-size: var(--xls-text-l); }
+    > h2 { margin: var(--xls-space-xxl) 0 var(--xls-space-s); }
+    fieldset {
+        display: grid;
+        gap: var(--xls-space-m);
+        min-width: 0;
+        padding: var(--xls-space);
+        border: var(--xls-line);
+        border-radius: var(--xls-radius);
+    }
+    img {
+        max-width: var(--xls-full);
+        max-height: var(--xls-logo-preview);
+        background: var(--xls-logo-background);
+        border-radius: var(--xls-radius-s);
+    }
+    small { color: var(--xls-muted); font-size: var(--xls-text-s); }
+}

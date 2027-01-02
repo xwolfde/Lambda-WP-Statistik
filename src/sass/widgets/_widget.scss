@@ -1,0 +1,82 @@
+@use 'system-info';
+@use 'metric';
+@use 'key-cards';
+@use 'daily-heating';
+@use 'alerts';
+@use 'installation';
+@use 'energy';
+@use 'work-ratio';
+@use 'compressor';
+@use 'quality';
+@use 'temperatures';
+@use 'status';
+@use 'range';
+@use 'energy-pie';
+@use 'heatmap';
+@use 'costs';
+@use 'uptime';
+@use 'report';
+@use 'timeline';
+
+.xls .widget {
+    .widget-dialog {
+        max-width: min(var(--xls-help-width), calc(var(--xls-full) - var(--xls-space-xxl)));
+        padding: var(--xls-widget-padding);
+        border: var(--xls-line);
+        border-radius: var(--xls-widget-radius);
+        background: var(--xls-surface);
+        color: var(--xls-ink);
+        font-size: var(--xls-text-body);
+        &::backdrop { background: var(--xls-dialog-backdrop); }
+        h3, h4 { margin: 0; }
+        form { text-align: right; margin-top: var(--xls-space); }
+    }
+    &[data-width="3"] { grid-column: var(--xls-tile-span); }
+    &[data-width="4"] { grid-column: var(--xls-third-span); }
+    &[data-width="6"] { grid-column: var(--xls-half-span); }
+    &[data-width="12"] { grid-column: var(--xls-widget-full); }
+    button.widget-info:not([hidden]) {
+        float: right;
+        display: grid;
+        place-items: center;
+        width: var(--xls-tool-size);
+        height: var(--xls-tool-size);
+        padding: 0;
+        margin-left: var(--xls-space-s);
+        background: transparent;
+        color: var(--xls-muted);
+        border: none;
+        &:hover { color: var(--xls-accent); }
+        svg { width: var(--xls-tool-icon); height: var(--xls-tool-icon); }
+    }
+    grid-column: var(--xls-widget-full);
+    min-width: 0;
+    background: var(--xls-surface);
+    border: var(--xls-line);
+    border-radius: var(--xls-widget-radius);
+    padding: var(--xls-widget-padding);
+    h2 {
+        display: flex;
+        align-items: center;
+        gap: var(--xls-space-s);
+        font-size: var(--xls-text-m);
+        font-weight: var(--xls-widget-title-weight);
+        margin: 0 0 var(--xls-space-s);
+        padding-bottom: var(--xls-space);
+        border-bottom: var(--xls-line);
+    }
+}
+
+.xls .widget .widget-export-tools {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--xls-space-s);
+    margin-bottom: var(--xls-space-s);
+
+    > button {
+        margin-inline-start: auto;
+        font-size: var(--xls-text-xs);
+        padding: var(--xls-space-s);
+    }
+}

@@ -1,0 +1,15 @@
+.xls .widget[aria-labelledby="system-info"] {
+    svg, summary { color: var(--xls-accent); }
+    h2 svg { width: var(--xls-info-icon); height: var(--xls-info-icon); }
+    summary { cursor: pointer; font-weight: var(--xls-medium); }
+    .empty-state {
+        max-width: var(--xls-empty-width);
+        margin: auto;
+        text-align: center;
+        padding: var(--xls-empty-padding) 0;
+        svg { width: var(--xls-empty-icon); height: var(--xls-empty-icon); }
+        h3 { margin: var(--xls-space) 0 var(--xls-space-s); font-size: var(--xls-text-l); }
+        p { margin: var(--xls-space-s) 0 var(--xls-space); }
+        details p { font-size: var(--xls-text-s); }
+    }
+}

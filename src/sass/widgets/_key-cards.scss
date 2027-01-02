@@ -1,0 +1,44 @@
+.xls .widget.key-cards {
+    container-type: inline-size;
+    small { color: var(--xls-muted); font-size: var(--xls-text-s); }
+    .stat-tile, .gauge {
+        clear: both;
+        overflow-wrap: anywhere;
+        margin-block: var(--xls-space-s);
+    }
+    .stat-value {
+        font: var(--xls-stat-font);
+        font-variant-numeric: proportional-nums;
+        margin-block: var(--xls-space-xs);
+        span { font: var(--xls-stat-unit); color: var(--xls-muted); }
+    }
+    .gauge {
+        text-align: center;
+        small { display: block; }
+        svg { display: block; width: var(--xls-full); max-width: var(--xls-gauge-size); margin-inline: auto; }
+        .neutral {
+            --xls-gauge-reading: var(--xls-gauge-label);
+            --xls-gauge-needle: var(--xls-gauge-label);
+            .low { stop-color: var(--xls-gauge-gray-start); }
+            .fair { stop-color: var(--xls-gauge-gray-mid); }
+            .good, .lime, .high { stop-color: var(--xls-gauge-gray-end); }
+        }
+        stop { stop-color: var(--xls-gauge-needle); }
+        .lime { stop-color: var(--xls-gauge-lime); }
+        .low { stop-color: var(--xls-gauge-low); }
+        .fair { stop-color: var(--xls-gauge-fair); }
+        .good { stop-color: var(--xls-gauge-good); }
+        .high { stop-color: var(--xls-gauge-high); }
+        .pointer { filter: var(--xls-gauge-shadow); }
+        .tick { stroke: var(--xls-gauge-label); stroke-linecap: round; stroke-width: var(--xls-gauge-tick); }
+        text { fill: var(--xls-gauge-label); text-anchor: middle; dominant-baseline: central; font: var(--xls-gauge-scale); }
+    }
+    .dial { position: relative; container-type: inline-size; max-width: var(--xls-gauge-size); margin-inline: auto; }
+    .gauge-number {
+        position: absolute;
+        inset: var(--xls-gauge-offset) 0 auto;
+        color: var(--xls-gauge-reading);
+        font: var(--xls-gauge-font);
+        pointer-events: none;
+    }
+}

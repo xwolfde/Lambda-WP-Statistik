@@ -1,0 +1,39 @@
+.xls .report {
+    .comparison-tools {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--xls-space-s);
+        margin-bottom: var(--xls-space-s);
+        button { font-size: var(--xls-text-xs); padding: var(--xls-space-s); }
+    }
+    [data-export-report] { margin-inline-start: auto; }
+    tfoot { font-weight: var(--xls-report-weight); }
+    .comparison-grid {
+        thead th { vertical-align: top; }
+        thead small {
+            display: block;
+            font-size: var(--xls-text-xs);
+            font-weight: var(--xls-medium);
+            color: var(--xls-muted);
+        }
+        display: grid;
+        gap: var(--xls-widget-gap);
+        grid-template-columns: repeat(auto-fit, minmax(min(var(--xls-report-width), var(--xls-full)), 1fr));
+    }
+    caption, thead th[colspan] {
+        color: var(--xls-accent);
+        font-weight: var(--xls-report-weight);
+        text-align: left;
+        padding-block: var(--xls-space-s);
+    }
+    progress {
+        accent-color: var(--xls-accent);
+        width: var(--xls-full);
+        min-width: var(--xls-report-bar);
+    }
+    &[data-widget="monthly"] {
+        tbody tr:last-child { font-weight: var(--xls-report-weight); }
+        tbody td:nth-child(5n + 2), thead th[data-column]:nth-child(5n + 1) { border-left: var(--xls-line); }
+    }
+}

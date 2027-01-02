@@ -1,0 +1,60 @@
+.xls .widget.heatmap {
+    font-size: var(--xls-text-s);
+    font-variant-numeric: tabular-nums;
+    .heatmap-legend {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--xls-space-s);
+    }
+    .heatmap-legend { margin-top: var(--xls-space); }
+    @for $i from 0 through 62 {
+        .shade-#{$i} { --xls-cell: var(--xls-heat-#{$i}); }
+    }
+    .shade-empty {
+        --xls-cell: repeating-linear-gradient(135deg, var(--xls-page) 0 var(--xls-heat-gap), var(--xls-border) var(--xls-heat-gap) var(--xls-space-xs));
+    }
+    .heatmap-legend {
+        button { margin-left: auto; }
+        .heat-scale { width: min(var(--xls-full), var(--xls-heat-scale)); }
+        .heat-strip {
+            display: flex;
+            i { flex: 1; min-width: 0; }
+        }
+        .heat-ticks {
+            display: flex;
+            justify-content: space-between;
+            font-size: var(--xls-text-xs);
+        }
+        i { width: var(--xls-tool-icon); height: var(--xls-tool-icon); background: var(--xls-cell); }
+    }
+    output { display: block; min-height: var(--xls-tool-size); font-weight: var(--xls-medium); }
+    .heatmap-scroll { overflow: auto; max-height: var(--xls-heat-depth); }
+    table {
+        border-spacing: var(--xls-heat-gap);
+        width: var(--xls-full);
+        font-size: var(--xls-text-xs);
+        text-align: center;
+    }
+    th { position: sticky; background: var(--xls-surface); z-index: var(--xls-heat-sticky); padding: var(--xls-space-xs); }
+    th:first-child { left: 0; text-align: left; }
+    thead th { top: 0; }
+    thead th:first-child { z-index: var(--xls-heat-corner); }
+    td {
+        min-width: var(--xls-heat-cell);
+        height: var(--xls-heat-cell);
+        border-radius: var(--xls-heat-radius);
+        white-space: nowrap;
+        padding: var(--xls-space-xs);
+        background: var(--xls-page);
+        scroll-margin-block: var(--xls-space-xxl);
+        scroll-margin-inline-start: var(--xls-date-width);
+        &:focus-visible, &.inspected { outline: var(--xls-heat-outline); outline-offset: 0; }
+    }
+    .colors td {
+        padding: 0;
+        cursor: crosshair;
+        background: var(--xls-cell);
+        span { display: none; }
+    }
+}

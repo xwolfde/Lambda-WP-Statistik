@@ -1,0 +1,122 @@
+.xls .widget.temperatures {
+    .ambient { --xls-series: var(--xls-teal); }
+    .flow { --xls-series: var(--xls-flow); }
+    .return { --xls-series: var(--xls-accent); }
+    .curve-0 { --xls-series: var(--xls-purple); }
+    .curve-1 { --xls-series: var(--xls-pie-gold); }
+    .curve-2 { --xls-series: var(--xls-pie-sky); }
+    .curve-3 { --xls-series: var(--xls-pie-pink); }
+    .curve-4 { --xls-series: var(--xls-ink); }
+    .curve-5 { --xls-series: var(--xls-muted); }
+}
+
+.xls .widget:is(.temperatures, .heatmap) {
+    .curve-picker {
+        margin-block: var(--xls-space-s);
+        font-size: var(--xls-text-s);
+        summary { cursor: pointer; font-weight: var(--xls-medium); }
+        button { margin-right: var(--xls-space-s); }
+    }
+    .curve-options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(var(--xls-full), var(--xls-plant-field)), 1fr));
+        gap: var(--xls-space-s);
+        margin-block: var(--xls-space);
+        label { display: flex; align-items: center; gap: var(--xls-space-s); }
+        input {
+            flex: 0 0 var(--xls-sensor-control);
+            width: var(--xls-sensor-control);
+            height: var(--xls-sensor-control);
+            margin: 0;
+        }
+    }
+    .sensor-missing {
+        margin-inline-start: calc(var(--xls-sensor-control) + var(--xls-space-s));
+        display: flex;
+        align-items: center;
+        gap: var(--xls-space-s);
+        color: var(--xls-muted);
+        position: relative;
+        summary {
+            display: grid;
+            place-items: center;
+            list-style: none;
+            cursor: help;
+            width: var(--xls-sensor-mark);
+            height: var(--xls-sensor-mark);
+            color: var(--xls-warning);
+            border: var(--xls-control-line);
+            border-color: currentColor;
+            border-radius: var(--xls-round);
+            font-weight: var(--xls-widget-title-weight);
+            &::-webkit-details-marker { display: none; }
+            &:focus-visible { outline: var(--xls-focus); outline-offset: var(--xls-focus-offset); }
+        }
+        summary span {
+            display: none;
+            position: absolute;
+            left: 0;
+            bottom: var(--xls-full);
+            z-index: var(--xls-sensor-layer);
+            padding: var(--xls-space-s);
+            border-radius: var(--xls-radius-s);
+            background: var(--xls-ink);
+            color: var(--xls-surface);
+            box-shadow: var(--xls-range-shadow);
+            font-weight: var(--xls-medium);
+        }
+        summary:hover span, summary:focus-visible span, details[open] summary span { display: block; }
+    }
+}
+
+.xls .widget.temperatures {
+    h2 span, p, caption { color: var(--xls-muted); font: var(--xls-stat-unit); }
+    p { margin: var(--xls-space-s) 0; font-size: var(--xls-text-s); }
+    .temperature-controls, ul, li {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--xls-space-s) var(--xls-space-lg);
+        font-size: var(--xls-text-s);
+    }
+    .temperature-controls { justify-content: space-between; margin-block: var(--xls-space); }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { column-gap: var(--xls-space-s); }
+    li::before {
+        content: '';
+        width: var(--xls-chart-key);
+        border-top: var(--xls-chart-line) solid var(--xls-series);
+    }
+    li.ambient::before, li.pattern-1::before { border-top-style: dashed; }
+    li.return::before, li.pattern-2::before { border-top-style: dotted; }
+    #temperature-plot {
+        position: relative;
+        svg { display: block; width: var(--xls-full); height: var(--xls-chart-height); cursor: crosshair; touch-action: pan-y; }
+        svg text { fill: var(--xls-muted); font-size: var(--xls-text-xs); }
+        svg text[class] { fill: var(--xls-series); font-weight: var(--xls-bold); }
+        line { stroke: var(--xls-border); stroke-width: var(--xls-chart-grid); }
+        .guide { stroke: var(--xls-ink); }
+        path { stroke: var(--xls-series); stroke-width: var(--xls-chart-line); fill: none; stroke-linejoin: round; stroke-linecap: round; }
+        path.ambient, path.pattern-1 { stroke-dasharray: 7 4; }
+        path.return, path.pattern-2 { stroke-dasharray: 2 4; }
+        circle { fill: var(--xls-series); }
+    }
+    .temperature-tip {
+        max-width: var(--xls-full);
+        position: absolute;
+        top: var(--xls-space-s);
+        padding: var(--xls-space-m);
+        border: var(--xls-line);
+        border-radius: var(--xls-radius);
+        background: var(--xls-surface);
+        font-size: var(--xls-text-xs);
+        pointer-events: none;
+        font-variant-numeric: tabular-nums;
+        strong { color: var(--xls-series); }
+    }
+    #temperature-list { max-height: var(--xls-chart-table); overflow: auto; }
+    table { width: var(--xls-full); border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { padding: var(--xls-space-s); text-align: right; white-space: nowrap; border-bottom: var(--xls-line); }
+    thead th { position: sticky; top: 0; background: var(--xls-surface); }
+    caption, th:first-child { text-align: left; }
+}

@@ -1,0 +1,41 @@
+.xls .widget.metric {
+    font-variant-numeric: tabular-nums;
+    h2 {
+        font-size: var(--xls-text-xs);
+        color: var(--xls-muted);
+        text-transform: uppercase;
+        letter-spacing: var(--xls-stat-tracking);
+        border: none;
+        padding: 0;
+    }
+    h2 svg {
+        color: var(--xls-series);
+        width: var(--xls-info-icon);
+        height: var(--xls-info-icon);
+        flex-shrink: 0;
+    }
+    .metric-label { margin: var(--xls-space-lg) 0 var(--xls-space-xs); font-size: var(--xls-text-s); }
+    .metric-value {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: var(--xls-space-s);
+        font: var(--xls-stat-font);
+        font-variant-numeric: proportional-nums;
+        span { font: var(--xls-stat-unit); color: var(--xls-muted); }
+    }
+    .trend-slot { height: var(--xls-trend-height); margin: var(--xls-space) 0; }
+    .trend { width: var(--xls-full); height: var(--xls-full); color: var(--xls-series); }
+    dl { margin: 0; font-size: var(--xls-text-s); }
+    dl div {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: var(--xls-space-xs);
+        border-top: var(--xls-line);
+        padding-block: var(--xls-space-s);
+    }
+    dl div:last-child { padding-bottom: 0; }
+    dt { color: var(--xls-muted); }
+    dd { margin: 0; font-weight: var(--xls-bold); }
+}

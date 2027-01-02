@@ -1,0 +1,20 @@
+.xls .daily-heating {
+    .daily-scroll { overflow: auto; }
+    details .daily-scroll { max-height: var(--xls-chart-table); }
+    .daily-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--xls-space);
+        span:first-child { color: var(--xls-warning); }
+        span:last-child { color: var(--xls-accent); }
+    }
+    .daily-scroll svg { min-width: var(--xls-full); display: block; }
+    .daily-scroll text { fill: var(--xls-ink); text-anchor: middle; font-size: var(--xls-text-xs); }
+    .daily-scroll line { stroke: var(--xls-border); }
+    .daily-scroll rect { fill: var(--xls-day-blue); }
+    rect.partial { opacity: var(--xls-day-partial); }
+    .daily-scroll .trend, .daily-scroll circle { stroke: var(--xls-day-orange); stroke-width: var(--xls-chart-line); }
+    .daily-scroll circle { fill: var(--xls-day-orange); }
+    .daily-scroll circle.partial { fill: var(--xls-surface); }
+    .extreme { font-weight: var(--xls-bold); paint-order: stroke; stroke: var(--xls-surface); stroke-width: var(--xls-chart-line); }
+}

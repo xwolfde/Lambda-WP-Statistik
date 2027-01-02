@@ -1,0 +1,15 @@
+.xls .imports {
+    [role=status] {
+        padding: var(--xls-space);
+        background: var(--xls-surface);
+        border: var(--xls-line);
+        border-radius: var(--xls-radius);
+    }
+    summary, li, label { overflow-wrap: anywhere; }
+    details[open] > summary { color: var(--xls-accent); }
+    button { justify-self: start; }
+    .oszi-preview {
+        li { padding-block: var(--xls-space-s); border-bottom: var(--xls-line); }
+        small { display: block; color: var(--xls-muted); }
+    }
+}

@@ -1,0 +1,58 @@
+.xls .widget.uptime {
+    font-size: var(--xls-text-s);
+    font-variant-numeric: tabular-nums;
+    .normal { --xls-series: var(--xls-uptime-normal); }
+    .heating { --xls-series: var(--xls-uptime-heating); }
+    .off, .missing { --xls-series: var(--xls-uptime-missing); }
+    .blocked { --xls-series: var(--xls-uptime-blocked); }
+    form, label, .uptime-legend, li {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--xls-space-s);
+    }
+    select {
+        font: inherit;
+        color: var(--xls-ink);
+        background: var(--xls-surface);
+        padding: var(--xls-space-s);
+        border: var(--xls-control-line);
+        border-radius: var(--xls-radius-s);
+    }
+    p { margin-block: var(--xls-space-s); }
+    strong { font-size: var(--xls-text-l); }
+    .uptime-chart { overflow-x: auto; margin-top: var(--xls-space); }
+    .uptime-month {
+        display: grid;
+        grid-template-columns: var(--xls-uptime-grid);
+        align-items: center;
+        gap: var(--xls-uptime-gap);
+        margin-bottom: var(--xls-uptime-gap);
+        font-size: var(--xls-text-xs);
+    }
+    .uptime-day, li::before {
+        background: var(--xls-series);
+        border-radius: var(--xls-uptime-radius);
+        box-sizing: border-box;
+    }
+    .uptime-scale { color: var(--xls-muted); }
+    .uptime-scale span:not(:first-child) { display: flex; justify-content: center; }
+    .uptime-day.blocked, li.blocked::before { border: var(--xls-control-line); }
+    .uptime-day {
+        height: var(--xls-uptime-height);
+        cursor: help;
+        &:hover { outline: var(--xls-focus); outline-offset: var(--xls-subtab-overlap); }
+    }
+    .uptime-legend {
+        list-style: none;
+        padding: 0;
+        column-gap: var(--xls-space);
+        li::before { content: ''; width: var(--xls-space); height: var(--xls-space); }
+    }
+    output:not([hidden]) { display: block; padding: var(--xls-space-s); background: var(--xls-page); }
+    summary { cursor: pointer; font-weight: var(--xls-medium); margin-block: var(--xls-space-s); }
+    details details { margin-left: var(--xls-space); }
+    dl div { border-top: var(--xls-line); padding-block: var(--xls-space-s); }
+    dt { font-weight: var(--xls-bold); }
+    dd { margin: 0; }
+}

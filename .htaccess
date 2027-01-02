@@ -1,0 +1,15 @@
+Options -Indexes
+DirectoryIndex index.php
+
+# Only the entry point, default logo and compiled assets are public.
+RewriteEngine On
+# Protect the default archive and gzip files under any configured archive name.
+RewriteRule (^|/)\.trendlogs(/|$) - [F,NC]
+RewriteRule \.gz(/|$) - [F,NC]
+# Protect environment files independently of the server's dotfile policy.
+RewriteRule (^|/)\.env(?:\..*)?$ - [F,NC]
+RewriteRule ^$ index.php [END]
+RewriteRule ^index\.php$ - [END]
+RewriteRule ^(assets/logo\.png|build/css/[A-Za-z0-9_-]+\.css|build/js/[A-Za-z0-9_-]+\.js)$ index.php?static=$1 [END]
+# This also denies the directory itself for custom IMPORT_ARCHIVE_DIR names.
+RewriteRule ^ - [F]

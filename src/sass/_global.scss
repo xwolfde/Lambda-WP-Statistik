@@ -1,0 +1,119 @@
+@use 'settings';
+
+.xls {
+    background: var(--xls-page);
+    color: var(--xls-ink);
+    font: var(--xls-font-body);
+
+    body {
+        display: flex;
+        flex-direction: column;
+        min-height: var(--xls-minimum-height);
+        margin: 0;
+    }
+    .workspace { font-size: var(--xls-text-body); }
+    main {
+        align-self: center;
+        width: min(var(--xls-content-width), var(--xls-full) - var(--xls-gutter) - var(--xls-gutter));
+        margin-block: var(--xls-space-xxl);
+        overflow-wrap: anywhere;
+    }
+    h1 { font: var(--xls-font-public-title); margin: 0 0 var(--xls-space); }
+    .workspace h1 { font: var(--xls-font-title); }
+    p, footer { color: var(--xls-muted); }
+    a, .ready, .eyebrow { color: var(--xls-accent); }
+    .missing { color: var(--xls-warning); }
+    .eyebrow {
+        font-size: var(--xls-text-xs);
+        font-weight: var(--xls-bold);
+        text-transform: uppercase;
+        letter-spacing: var(--xls-tracking);
+    }
+    :focus-visible { outline: var(--xls-focus); outline-offset: var(--xls-focus-offset); }
+    button {
+        background: var(--xls-surface);
+        color: var(--xls-ink);
+        border-radius: var(--xls-radius-s);
+        border: var(--xls-control-line);
+        padding: var(--xls-space-s) var(--xls-space-m);
+        font: var(--xls-font-button);
+        cursor: pointer;
+        &:hover, &[aria-pressed=true] { border-color: var(--xls-accent); color: var(--xls-accent); }
+    }
+    .masthead, .masthead strong, footer, footer nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--xls-space-s) var(--xls-space);
+    }
+    .masthead, footer {
+        padding: var(--xls-space) var(--xls-shell-inset);
+        justify-content: space-between;
+        background: var(--xls-surface);
+    }
+    footer {
+        margin-top: auto;
+        border-top: var(--xls-line);
+        font-size: var(--xls-text-s);
+        a[aria-current] { color: var(--xls-ink); font-weight: var(--xls-bold); }
+    }
+    .masthead {
+        border-bottom: var(--xls-line);
+        font-size: var(--xls-text-m);
+        strong {
+            gap: var(--xls-space-s);
+            min-width: 0;
+            overflow-wrap: anywhere;
+            justify-content: flex-start;
+        }
+        img {
+            background: var(--xls-logo-background);
+            border-radius: var(--xls-radius-s);
+            width: auto;
+            height: var(--xls-logo-height);
+            max-width: var(--xls-logo-width);
+            object-fit: contain;
+        }
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--xls-space-xl);
+            margin-right: auto;
+            a {
+                padding-block: var(--xls-tab-padding);
+                border-bottom: var(--xls-tab-line);
+                color: var(--xls-muted);
+                font-weight: var(--xls-medium);
+                text-decoration: none;
+            }
+            a:hover, [aria-current] {
+                color: var(--xls-accent);
+                border-color: currentColor;
+            }
+        }
+    }
+    .workspace .masthead {
+        justify-content: flex-start;
+        padding-block: 0;
+        strong { margin-right: var(--xls-space); }
+        @media (max-width: settings.$compact) {
+            padding-top: var(--xls-space-m);
+            gap: var(--xls-space-s);
+            strong { margin-right: auto; }
+            nav { order: 1; width: var(--xls-full); }
+        }
+        @media (max-width: settings.$narrow) {
+            strong { width: var(--xls-full); }
+            nav { gap: 0 var(--xls-space-m); font-size: var(--xls-text-s); }
+        }
+    }
+}
+
+.xls .screen-reader-text {
+    position: absolute;
+    width: var(--xls-sr-size);
+    height: var(--xls-sr-size);
+    overflow: hidden;
+    clip-path: inset(var(--xls-round));
+    white-space: nowrap;
+}
