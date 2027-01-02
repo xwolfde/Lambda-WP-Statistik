@@ -30,6 +30,6 @@ oszisettings.csv
 *.iml
 .DS_Store
 Thumbs.db
-/nbproject/private/
+/nbproject/
 /package-lock.json
 /composer.json
