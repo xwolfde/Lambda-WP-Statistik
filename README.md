@@ -23,55 +23,6 @@ Nach der Anmeldung öffnet sich das Dashboard. Nach dem ersten Trendlog-Import z
 
 [GPL-3.0-only](LICENSE) – GNU General Public License, Version 3. [Drittanbieter](docs/BETRIEB.md#drittanbieter) und [Datenschutz](docs/DATENSCHUTZ.md).
 
-## Entwicklung
-
-Im Projektverzeichnis mit PHP ab 8.5, Composer, Node.js und npm starten.
-
-```sh
-composer install
-npm ci
-npm run assets:dev
-php tests/bootstrap.php
-php tests/config.php
-php -S 127.0.0.1:8080 scripts/router.php
-```
-
-[Startseite öffnen](http://127.0.0.1:8080/). Den lokalen Server mit Strg+C beenden. Den Router immer angeben, damit der Server keine internen Projektdateien ausliefert. Ohne konfigurierten Datenbankbenutzer läuft nur der Systemcheck.
-
-Die Quellen liegen in `src/js/` und `src/sass/`. Generierte Dateien unter `build/js/` und `build/css/` nur über die Build-Skripte ändern. [Installation und Upload](docs/BETRIEB.md) beachten.
-
-| Befehl | Wirkung |
-|---|---|
-| `npm run assets:dev` | Entwicklungsassets ohne Versionsänderung erstellen |
-| `npm run readme` | README aus `package.json` und `scripts/README.template.md` erstellen |
-| `npm run check:delivery` | Nach dem Entwicklungsbuild Quellen, Lizenzhinweise und PNG-Metadaten lokal prüfen. [Uploadliste](docs/BETRIEB.md#manueller-upload) |
-| `npm run version:sync` | Lockdatei und README mit der Paketversion abgleichen |
-| `npm run watch` | Assets im Entwicklungsmodus fortlaufend erstellen |
-| `npm run build` | Assets für den Produktivbetrieb ohne Versionsänderung erstellen |
-| `npm run dev` | Entwicklungsassets erstellen und Vorabnummer erhöhen |
-| `npm run prod` | Produktivassets erstellen und Patchversion erhöhen |
-| `npm run release` | Produktivassets erstellen und Minorversion erhöhen |
-
-`version:dev`, `version:prod` und `version:release` ändern die Version ohne Asset-Build. Ausgehend von 1.0.0 ergeben sie jeweils 1.0.0-1, 1.0.1 oder 1.1.0. Die Skripte veröffentlichen nichts.
-
-## Datenbank konfigurieren
-
-Lokal liest die Anwendung beim Start die Datei `.env` im Projektordner. Beispiel für eine Entwicklungsdatenbank mit Platzhaltern:
-
-```dotenv
-APP_ENV=local
-APP_DEBUG=false
-APP_TIMEZONE=Europe/Berlin
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=lambda_local
-DB_USERNAME=
-DB_PASSWORD=
-```
-
-Benutzer und Passwort lokal ergänzen. Pro Zeile einen Wert angeben. Anführungszeichen schützen Leerzeichen und Kommentarzeichen. Werte werden ohne Variablenersetzung gelesen. Umgebungsvariablen haben Vorrang. Auf dem Server die Variablen direkt setzen oder über `LAMBDA_ENV_FILE` eine lesbare Datei außerhalb des Webroots angeben. Keine lokale .env hochladen.
-
-Bei gesetztem `DB_USERNAME` benötigt die Anwendung `pdo_mysql` und eine vorhandene Datenbank. Beim Verbindungsaufbau prüft sie die MySQL-Serverversion aus den [Systemanforderungen](package.json). [Details zur Verbindung](docs/BETRIEB.md).
 
 ## Erstinstallation
 
@@ -87,7 +38,7 @@ Einmal pro Installation im Projektverzeichnis in einer privaten Konsole oder per
 php scripts/auth.php keys
 ```
 
-Das Skript gibt zwei zufällig erzeugte Schlüssel als vollständige Konfigurationszeilen aus. Es schreibt sie nicht selbst in eine Datei. Beide Zeilen unverändert in die für diese Installation verwendete `.env` übernehmen oder als Umgebungsvariablen setzen.
+Das Skript gibt zwei zufällig erzeugte Schlüssel als vollständige Konfigurationszeilen aus. Es schreibt sie nicht selbst in eine Datei. Beide Zeilen unverändert in die für diese Installation verwendete `.env` kopieren oder als Umgebungsvariablen setzen.
 
 | Schlüssel | Verwendung |
 |---|---|
@@ -178,6 +129,56 @@ Nach dem Upload berechnet die Anwendung [Stundenwerte und Betriebsereignisse](do
 Identische Dateien werden beim Wiederimport erkannt. Für ältere Importe mit ausgeschlossener Herbststunde dasselbe Tageslog oder ZIP erneut hochladen. Bei ausreichenden Hinweisen ergänzt die Anwendung die zweite Stunde einmalig und weist die Zuordnung als abgeleitet aus. Die fehlende erste Stunde wird nicht aufgefüllt.
 
 Für ZIP wird die PHP-Erweiterung `zip` benötigt, für das Archiv `zlib`. In der Umgebung oder `.env` mit `IMPORT_ARCHIVE_DIR` einen absoluten, für PHP beschreibbaren Pfad außerhalb aller Webroots festlegen. Standard ist ein Nachbarordner des Projektordners mit dem Namen `.xls-archive-<Projektordner>`. Archiv und Datenbank zusammen sichern. [Importregeln](docs/DATABASE.md) beachten.
+
+## Entwicklung
+
+Im Projektverzeichnis mit PHP ab 8.5, Composer, Node.js und npm starten.
+
+```sh
+composer install
+npm ci
+npm run assets:dev
+php tests/bootstrap.php
+php tests/config.php
+php -S 127.0.0.1:8080 scripts/router.php
+```
+
+[Startseite öffnen](http://127.0.0.1:8080/). Den lokalen Server mit Strg+C beenden. Den Router immer angeben, damit der Server keine internen Projektdateien ausliefert. Ohne konfigurierten Datenbankbenutzer läuft nur der Systemcheck.
+
+Die Quellen liegen in `src/js/` und `src/sass/`. Generierte Dateien unter `build/js/` und `build/css/` nur über die Build-Skripte ändern. [Installation und Upload](docs/BETRIEB.md) beachten.
+
+| Befehl | Wirkung |
+|---|---|
+| `npm run assets:dev` | Entwicklungsassets ohne Versionsänderung erstellen |
+| `npm run readme` | README aus `package.json` und `scripts/README.template.md` erstellen |
+| `npm run check:delivery` | Nach dem Entwicklungsbuild Quellen, Lizenzhinweise und PNG-Metadaten lokal prüfen. [Uploadliste](docs/BETRIEB.md#manueller-upload) |
+| `npm run version:sync` | Lockdatei und README mit der Paketversion abgleichen |
+| `npm run watch` | Assets im Entwicklungsmodus fortlaufend erstellen |
+| `npm run build` | Assets für den Produktivbetrieb ohne Versionsänderung erstellen |
+| `npm run dev` | Entwicklungsassets erstellen und Vorabnummer erhöhen |
+| `npm run prod` | Produktivassets erstellen und Patchversion erhöhen |
+| `npm run release` | Produktivassets erstellen und Minorversion erhöhen |
+
+`version:dev`, `version:prod` und `version:release` ändern die Version ohne Asset-Build. Ausgehend von 1.0.0 ergeben sie jeweils 1.0.0-1, 1.0.1 oder 1.1.0. Die Skripte veröffentlichen nichts.
+
+## Datenbank konfigurieren
+
+Lokal liest die Anwendung beim Start die Datei `.env` im Projektordner. Beispiel für eine Entwicklungsdatenbank mit Platzhaltern:
+
+```dotenv
+APP_ENV=local
+APP_DEBUG=false
+APP_TIMEZONE=Europe/Berlin
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=lambda_local
+DB_USERNAME=
+DB_PASSWORD=
+```
+
+Benutzer und Passwort lokal ergänzen. Pro Zeile einen Wert angeben. Anführungszeichen schützen Leerzeichen und Kommentarzeichen. Werte werden ohne Variablenersetzung gelesen. Umgebungsvariablen haben Vorrang. Auf dem Server die Variablen direkt setzen oder über `LAMBDA_ENV_FILE` eine lesbare Datei außerhalb des Webroots angeben. Keine lokale .env hochladen.
+
+Bei gesetztem `DB_USERNAME` benötigt die Anwendung `pdo_mysql` und eine vorhandene Datenbank. Beim Verbindungsaufbau prüft sie die MySQL-Serverversion aus den [Systemanforderungen](package.json). [Details zur Verbindung](docs/BETRIEB.md).
 
 ## Dokumentation
 - [Feldkatalog](docs/FIELD-CATALOG.md)
